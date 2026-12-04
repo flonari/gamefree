@@ -1,1 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>∅ pull</title>
+<style>
+:root{--hi:#cfc6a8;--fg:#9a9482;--dim:#6a6658;--red:#a8442a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0b0a08;color:var(--fg);font:12px/1.45 Verdana,Tahoma,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 15% 8%,rgba(110,75,25,.28),transparent 38%),radial-gradient(circle at 88% 65%,rgba(80,35,12,.28),transparent 42%),repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 2px,transparent 2px 5px)}
+.win{position:relative;max-width:1040px;margin:8px auto 200px;border:2px solid;border-color:#6d6a5c #1a1914 #1a1914 #6d6a5c;background:#1d1c17;box-shadow:5px 5px 0 #000}
+.tb{background:linear-gradient(#46587a,#27344d 55%,#33425f);color:#cfc9b4;padding:3px 6px;font:bold 12px Tahoma,sans-serif;display:flex;justify-content:space-between;align-items:center}
+.ctl i{display:inline-block;width:18px;height:16px;background:#8a8678;color:#000;text-align:center;font:bold 11px/14px Tahoma;margin-left:2px;border:1px solid;border-color:#c4c0b0 #3a382f #3a382f #c4c0b0;font-style:normal}
+.ctl i:last-child{background:#7a2e1c;color:#d9c9b0}
+.menu{background:#2a2922;color:#9a968a;font:11px Tahoma;padding:2px 8px;border-bottom:1px solid #000;word-spacing:10px}
+.stat{background:#2a2922;border-top:1px solid #6d6a5c;color:#8a8678;font:11px Tahoma;padding:2px 8px;display:flex;justify-content:space-between;gap:8px}
+main{padding:10px 12px 14px}
+.top{display:flex;justify-content:space-between;gap:10px;background:#0d0d0a;border:2px inset #4a483c;padding:3px 6px;color:#8a8678;font:11px "Courier New",monospace;word-break:break-all}
+.top b{color:var(--red);font-weight:400}
+.hd{margin:10px 0;background:linear-gradient(#2b2a22,#14130e);border:2px inset #4a483c;padding:12px 14px 10px}
+h1{font:900 clamp(46px,16vw,108px)/.95 Impact,"Arial Black",sans-serif;margin:0;color:#a89232;text-shadow:3px 3px 0 #000,5px 5px 0 #4a2a14;transform:rotate(-1.2deg);word-break:break-all}
+.cnt{color:var(--dim);margin:10px 0 0;word-break:break-all;font-size:11px}.cnt i{color:var(--fg);font-style:normal}
+.mq{overflow:hidden;white-space:nowrap;background:#3a2a10;color:#c4a43a;border:1px solid #000;font:bold 11px Tahoma;padding:2px 0;margin-bottom:8px}
+.mq span{display:inline-block;padding-left:100%;animation:mq 22s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+button{font:inherit;cursor:pointer;border:2px solid;border-color:#c4c0b0 #2b2a24 #2b2a24 #c4c0b0;background:#8f8b7c;color:#000}
+button:active{border-color:#2b2a24 #c4c0b0 #c4c0b0 #2b2a24;background:#6f6c60}
+nav{display:flex;gap:3px;margin:10px 0}
+nav button{flex:1;font-size:17px;padding:5px 0}
+nav button.on{border-color:#2b2a24 #c4c0b0 #c4c0b0 #2b2a24;background:#6f6c60}
+:focus-visible{outline:1px dotted #e0d8b8;outline-offset:1px}
+.bind{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;font-size:11px}
+.bind input{background:#0d0d0a;border:2px inset #4a483c;color:var(--hi);font:13px "Courier New",monospace;width:6em;padding:2px 5px;text-transform:uppercase;letter-spacing:.15em}
+.bind button{padding:1px 10px}
+.chip{border:1px solid #3a382f;background:#12110d;color:#c4a43a;padding:0 6px;font:11px "Courier New",monospace}
+.flash{animation:fl .5s 2}@keyframes fl{50%{background:#5a1f12}}
+section{display:none}section.on{display:block}
+.warn{color:#8a8678;font-size:10px;font-style:italic;margin:6px 0}
+#files,#games,#vault{border:2px inset #4a483c;background:#12110d;min-height:44px}
+.none{padding:14px 10px;color:var(--dim);font:11px "Courier New",monospace}
+.item{display:grid;grid-template-columns:2.4em 1fr auto;gap:2px 10px;padding:6px 8px;border-bottom:1px dotted #3a382f;align-items:center}
+.item:nth-child(even){background:#181711}.item:hover{background:#2a2410}
+.item .id{font:11px "Courier New",monospace;color:var(--dim)}
+.item .nm{font:12px "Courier New",monospace;color:#7f94b8;text-decoration:underline;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .mt{grid-column:2;color:var(--dim);font-size:10px;word-break:break-all}
+.btns{grid-column:3;grid-row:1/3}
+.btns button{padding:3px 12px;font-size:11px;background:#5c6a28;color:#e8e2c0;font-weight:bold}
+#q{margin-top:12px;border:2px inset #4a483c;padding:4px 8px;background:#12110d}
+.qr{padding:4px 0;font:11px "Courier New",monospace;word-break:break-all}
+.bar{height:12px;background:#0d0d0a;border:2px inset #4a483c;margin-top:3px}.bar i{display:block;height:8px;background:repeating-linear-gradient(90deg,#4a6b2a 0 7px,transparent 7px 9px);width:0}
+.log{white-space:pre-wrap;word-break:break-all}
+.scope{display:block;width:100%;height:150px;background:#0a0905;border:2px inset #4a483c}
+.sl{white-space:pre;overflow:auto;max-height:90px;color:#6a6658;font:11px "Courier New",monospace;margin-top:6px}
+.st{color:var(--red)}
+#term{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#000;border-top:3px double #6d6a5c;padding:6px 14px calc(8px + env(safe-area-inset-bottom,0px));max-height:30vh;overflow:auto;font-family:"Lucida Console","Courier New",monospace}
+#out{white-space:pre-wrap;word-break:break-all;color:#8a8678;max-height:14vh;overflow:auto}
+#term label{color:#b8b29a}
+#cmd{background:none;border:0;color:#d8d2b8;font:inherit;width:calc(100% - 4em);outline:0;caret-color:#d8d2b8}
+@media(prefers-reduced-motion:reduce){.mq span{animation:none;padding-left:0}}
+.ads{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.ads div{padding:6px;text-align:center;font:11px Tahoma;color:#d8c9a4;border:2px solid;border-color:#6d6a5c #15140f #15140f #6d6a5c;cursor:pointer}
+.ads div:nth-child(1){background:#5a1f12}.ads div:nth-child(2){background:#26361c}.ads div:nth-child(3){background:#1a1a16;cursor:default}
+.ads b{font-size:15px;display:block}
+.bl{animation:bk 1s steps(1) infinite}@keyframes bk{50%{opacity:.25}}
+.bind button.on{border-color:#2b2a24 #c4c0b0 #c4c0b0 #2b2a24;background:#6f6c60}
+@media(max-width:560px){.ads{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.bl{animation:none}}
+.btns button:disabled{opacity:.4;cursor:default;background:#3a382f;color:#8a8678}
+.ad{position:relative;overflow:hidden;padding:16px 8px 8px!important;font:bold 11px Tahoma}
+.ad span{display:block}
+.ad .tag{position:absolute;top:0;right:0;background:#000;color:#8a8678;font:9px Arial;padding:0 5px}
+.ad .hl{font:900 15px/1.1 Impact,"Arial Black",sans-serif;text-transform:uppercase;margin-bottom:3px}
+.ad .sub{font:11px Tahoma;margin:2px 0 7px}
+.ad .cta{display:inline-block;padding:3px 12px;font:900 12px Arial;border:2px solid;border-color:#fff7 #0009 #0009 #fff7}
+.adA{background:linear-gradient(#7a2a14,#3f1208)!important;color:#f0dcb0}.adA .hl{color:#e8c030}.adA .cta{background:#d8b020;color:#2a0a00}.adA .scan{font:10px "Courier New",monospace;color:#ff8a60}
+.adB{background:linear-gradient(#2e4a20,#16260f)!important;color:#d8e0b0}.adB .hl{color:#c8e040;margin-top:4px}.adB .cta{background:#d8d8c0;color:#102008}
+.burst{position:absolute!important;left:-8px;top:8px;transform:rotate(-14deg);background:#b01818;color:#f0e0a0;font:900 10px Arial;padding:2px 8px;border:1px solid #000}
+.ad{padding:12px 6px 5px!important;font-size:10px}
+.ad .hl{font-size:12px;margin-bottom:2px}
+.ad .sub{font-size:9px;margin:1px 0 4px;line-height:1.25}
+.ad .cta{padding:1px 8px;font-size:10px}
+.adA .scan{font-size:9px}
+.adB .hl{margin-top:2px}
+.burst{font-size:8px;padding:1px 6px;top:5px}
+.ads{align-items:stretch}
+.ads>div:nth-child(3){display:flex;flex-direction:column;justify-content:center}
+.ads{grid-template-columns:1.3fr 1.3fr .9fr;gap:8px;margin-bottom:12px}
+.ad{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:112px;padding:20px 10px 12px!important}
+.adB{padding-top:26px!important}
+.ad .hl{font-size:15px;line-height:1.1;margin:0}
+.ad .sub{font-size:10px;line-height:1.4;margin:0}
+.ad .cta{padding:3px 14px;font-size:11px;margin-top:3px}
+.adA .scan{font-size:10px;line-height:1.3}
+.burst{top:7px;left:-10px;font-size:9px;padding:1px 9px}
+.ads>div:nth-child(3){min-height:112px;padding:10px}
+@media(max-width:560px){.ads{grid-template-columns:1fr}.ad,.ads>div:nth-child(3){min-height:0}}
+#term{max-height:17vh;padding:4px 12px calc(5px + env(safe-area-inset-bottom,0px));font-size:11px}
+#out{max-height:7vh;font-size:11px}
+.win{margin-bottom:110px}
+.ad .row{display:flex;align-items:center;justify-content:center;gap:6px}
+.adA .hl{font:italic 800 14px/1.1 "Trebuchet MS",Verdana,sans-serif;text-shadow:1px 1px 0 #000}
+.adB .hl{font:900 13px/1.1 "Arial Black",Arial,sans-serif;text-shadow:1px 1px 0 #000}
+.lg{flex:none;animation:wob 2.4s ease-in-out infinite}
+.adB .lg{animation:bob 1s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.14)}}
+@keyframes bob{50%{transform:translateY(3px)}}
+.ad::after{content:"";position:absolute;top:0;bottom:0;width:28%;left:-40%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.2),transparent);transform:skewX(-20deg);animation:shine 3.8s infinite}
+@keyframes shine{0%,55%{left:-40%}100%{left:130%}}
+.burst{animation:bw 1.6s ease-in-out infinite}
+@keyframes bw{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(-8deg) scale(1.12)}}
+.ad{outline:1px dashed rgba(255,255,255,.22);outline-offset:-4px}
+@media(prefers-reduced-motion:reduce){.ad::after,.lg,.ad .cta,.burst{animation:none}}
+</style>
+</head>
+<body>
+<div class="win">
+<div class="tb"><span>pull.∅ - Internet</span><span class="ctl"><i>_</i><i>□</i><i>x</i></span></div>
+<div class="menu">File Edit View Favorites Tools Help</div>
+<main>
+<div class="top"><span>node 0x<span id="sid"></span> // <b id="mir">UNBOUND</b> // keys: <b id="kc">0</b></span><span>visible: <span id="vc">0</span></span></div>
+<div class="hd"><h1 id="t">▼PULL∅</h1><div class="cnt"><i id="pc">7331904</i> pulled // <i>0</i> verified // <span class="st">nothing is shown without a key</span></div></div>
+<div class="mq"><span>★ NEW ★ 100% WORKING ★ NO SURVEY ★ ONE BUTTON ★ IT WORKS ★ NEW ★ 100% WORKING ★</span></div>
+<div class="ads"><div class="ad adA" onclick="openDlg('Upkeep7.exe')"><span class="tag">Ad</span><span class="row"><svg class="lg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2l9 3v6c0 5-4 9-9 11C7 20 3 16 3 11V5z" fill="#d8b020" stroke="#2a0a00" stroke-width="1.5"/><path d="M7.5 12l3 3 6-6" fill="none" stroke="#7a2a14" stroke-width="2.4"/></svg><span class="hl bl">⚠ PC running slow?</span></span><span class="scan"><b class="bl">847</b> errors found!</span><span class="sub">Free scan. One click fix.</span><span class="cta">FIX NOW</span></div><div class="ad adB" onclick="openDlg('Upkeep7.exe')"><span class="tag">Ad</span><span class="burst">FREE</span><span class="row"><svg class="lg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#c8e040" stroke="#102008" stroke-width="1.5"/><path d="M12 6v8M8 11l4 4 4-4" fill="none" stroke="#16260f" stroke-width="2.4"/><path d="M6 19h12" stroke="#16260f" stroke-width="2"/></svg><span class="hl">Download Accelerator</span></span><span class="sub">Up to 500% faster!</span><span class="cta">GET IT FREE</span></div><div>you are visitor no.<b id="vis">0007331904</b></div></div>
+<div id="dlg" style="display:none;position:fixed;inset:0;z-index:30;align-items:center;justify-content:center;background:rgba(0,0,0,.55)">
+ <div style="width:min(340px,90vw);border:2px solid;border-color:#6d6a5c #1a1914 #1a1914 #6d6a5c;background:#2a2922;box-shadow:6px 6px 0 #000">
+  <div style="background:linear-gradient(#46587a,#27344d 55%,#33425f);color:#cfc9b4;padding:3px 6px;font:bold 12px Tahoma;display:flex;justify-content:space-between"><span>File Download</span><span style="cursor:pointer" id="dlgX">x</span></div>
+  <div style="padding:14px;color:#cfc6a8;font:12px Tahoma">
+   <p style="margin:0 0 10px">Do you want to download this file?</p>
+   <p id="dlgF" style="margin:0 0 14px;color:#9a9482;font:11px 'Courier New',monospace;word-break:break-all"></p>
+   <div style="display:flex;justify-content:flex-end;gap:6px">
+    <button class="b" id="dlgYes" style="min-width:64px;padding:3px 10px">Yes</button>
+    <button class="b" id="dlgNo" style="min-width:64px;padding:3px 10px">No</button>
+   </div>
+  </div>
+ </div>
+</div>
+<nav id="nav"><button data-p="a" class="on" aria-label="files">▣</button><button data-p="b" aria-label="games">▤</button><button data-p="c" aria-label="signal">⍟</button><button data-p="d" aria-label="terms">⏃</button></nav>
+<div class="bind"><span>bind:</span><span id="mbtns"></span><span>key:</span><input id="key" maxlength="4" autocomplete="off" spellcheck="false" aria-label="key"><button id="kb">⏎</button><span id="chips"></span></div>
 
+<section id="a" class="on"><div class="warn">// remnants. only what your keys open.</div><div id="files"></div><div class="warn">// mirror cache. exists only while a mirror is bound and a key is held.</div><div id="mcache"></div></section>
+<section id="b"><div class="warn">// payloads. only what your keys open.</div><div id="games"></div></section>
+<section id="c"><div class="warn">// oscilloscope. 1 channel. the carrier repeats what it was told.</div><canvas id="scope" class="scope" width="640" height="150" aria-label="signal"></canvas><div class="sl" id="sl"></div></section>
+<section id="d"><div class="warn">// terms</div><div class="log">1. no menu. glyphs are the menu.
+2. nothing appears without a key. keys are four characters.
+3. a key shows only what it opens. it does not say what it opens.
+4. the carrier (⍟) speaks keys. it speaks briefly. listen.
+5. bind a mirror first. every mirror keeps something the others do not. one button per item. it works.
+6. nothing is written to your disk unless you agree.
+7. console: ls · pull &lt;id&gt; · peek &lt;id&gt; · key &lt;xxxx&gt; · who</div></section>
+<div id="q"><div class="warn">// transfers</div><div id="qs"></div></div>
+</main>
+<div class="stat"><span>Done</span><span>Internet | Protected Mode: ???</span></div>
+</div>
+<div id="term"><div id="out">node open. nothing is shown without a key.</div><label for="cmd">C:\&gt; </label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="console"></div>
+
+<script>
+const $=s=>document.querySelector(s),R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const hex=n=>[...Array(n)].map(()=>R(0,255).toString(16).padStart(2,'0')).join(' ');
+$('#sid').textContent=R(0x1000,0xffff).toString(16);
+const F=[["00","mnemosyne.dat","v0.9.∆","4.7 ∆"],["01","ghost_table_9.idx","v2","0x1F4A"],["02","ash_sermon.txt","v?","??"],["03","header_7F45.bin","v1.0","512 B"],["04","wake_cycle.log","v∞","∞"],["05","kern_OO.sys.bak","v6.6.6","88 κ"],["06","vesper.key.enc","v3","32 B"],["07","dead_drop_mirror.tar.xz","v7","1.2 ∆"],["08","unnamed(3)","v—","—"],["09","lattice_noise.wav","v1","14 ∆"],["0A","redacted_redacted.pdf","v█","█"],["0B","last_known_good.img","v0","7.7 ∆"]];
+const G=[["G0","NULL_PROTOCOL.rom","v0.0.1","3.1 ∆"],["G1","hollow_signal.vox","v1.3","812 κ"],["G2","LETHE_RUN.sav","v?","12 B"],["G3","parity_bit_zero.iso","v2.0","6.6 ∆"],["G4","coldstart.dos","v1987","64 κ"],["G5","Aether_Drift.bin","v0.7","2.2 ∆"],["G6","grave_clock.rom","v∞","1 κ"],["G7","m.o.t.h.z","v13","13 ∆"]];
+const ALL=F.concat(G);
+const MX=[[["α1","alpha_tape.log","v1","2 ∆"],["α2","dusk_index.dat","v0","9 κ"]],[["β1","beta_static.wav","v2","11 ∆"],["β2","mirror_lake.sav","v?","4 B"]],[["γ1","gamma_prayer.txt","v3","1 κ"],["γ2","third_hand.rom","v∞","6 ∆"]],[["δ1","delta_fade.img","v0.1","5.5 ∆"],["δ2","last_light.bin","v1","1 B"]]];
+const EVERY=()=>ALL.concat(...MX);
+const K={'A113':['00','01','04'],'7F45':['03','06'],'DEAD':['G0','G1','G2','G3']};
+const got=new Set(),vis=new Set(),M=['⌁α','⌁β','⌁γ','⌁δ'],ML=['alpha keeps what was said first.','beta keeps what was said twice.','gamma keeps what was never said.','delta keeps what is left.'];let mir=-1;
+const isVis=a=>vis.has(a[0])||(mir>=0&&got.size>0&&MX[mir].some(x=>x[0]==a[0]));
+M.forEach((m,i)=>{const b=document.createElement('button');b.textContent=m;b.onclick=()=>{mir=i;[...$('#mbtns').children].forEach((x,j)=>x.classList.toggle('on',j==i));$('#mir').textContent='BOUND '+m;say('bound '+m+(got.size?' // cache opened':''));render()};$('#mbtns').appendChild(b)});
+const out=$('#out');function say(t){out.textContent+='\n'+t;out.scrollTop=1e9}
+
+function card(a){const d=document.createElement('div');d.className='item';
+ d.innerHTML=`<span class="id">${a[0]}</span><span class="nm">${a[1]}</span><div class="btns"><button>Download</button></div><span class="mt">${a[2]} | ${a[3]} | ${R(10,99999)} dl | md5:${hex(5).replace(/ /g,'')}</span>`;
+ d.querySelector('button').onclick=()=>pull(a[0]);return d}
+const ph=()=>{const d=document.createElement('div');d.className='item';d.innerHTML=`<span class="id">??</span><span class="nm">${'?'.repeat(R(5,15))}.???</span><div class="btns"><button disabled>???</button></div><span class="mt">??? | ?? | ??? dl | md5:??????????</span>`;return d};
+function fill(el,list){el.textContent='';if(!list.length)for(let i=0;i<7;i++)el.appendChild(ph());else list.forEach(a=>el.appendChild(card(a)))}
+function render(){
+ fill($('#files'),F.filter(a=>vis.has(a[0])));fill($('#games'),G.filter(a=>vis.has(a[0])));fill($('#mcache'),(mir>=0&&got.size)?MX[mir]:[]);
+ $('#kc').textContent=got.size;$('#vc').textContent=vis.size;
+ $('#chips').innerHTML=[...got].map(k=>`<span class="chip">${k}</span>`).join(' ');
+}
+function key(k){k=String(k).trim().toUpperCase();
+ if(!K[k]){say('no such key.');$('#key').classList.remove('flash');void $('#key').offsetWidth;$('#key').classList.add('flash');return}
+ if(got.has(k))return say('already surfaced.');
+ got.add(k);K[k].forEach(i=>vis.add(i));render();say('key accepted. '+K[k].length+' surfaced.');}
+$('#kb').onclick=()=>{key($('#key').value);$('#key').value=''};
+$('#key').onkeydown=e=>{if(e.key=='Enter')$('#kb').click()};
+
+const LINES=["it was here before the page.","do not trust the checksum.","the file is smaller on the inside.","whoever sent this is still typing.","you were not the first to open this.","nothing in here is damaged. it was made this way.","if this is warm, put it down.","this document will be accurate until you read it."];
+function content(a){let c=`∅_ARCHIVE // ${a[1]}\nversion: ${a[2]}\nsize (claimed): ${a[3]}\nkey: ${Object.keys(K).find(k=>K[k].includes(a[0]))||'(mirror cache)'}\nmirror: ${M[mir]} // ${ML[mir]}\n\n`;
+ for(let i=0;i<6;i++)c+=(i*16).toString(16).padStart(4,'0')+'  '+hex(8)+'\n';
+ c+='\n'+[0,1,2].map(()=>LINES[R(0,LINES.length-1)]).join('\n')+'\n\n[end of what was sent]\n';return c}
+let dl;
+async function pull(id){
+ const a=EVERY().find(x=>x[0].toLowerCase()==String(id).toLowerCase());
+ if(!a||!isVis(a))return say('no such thing: '+id);
+ if(mir<0)return say('no mirror bound.');
+ const r=document.createElement('div');r.className='qr';r.innerHTML='<span></span><div class="bar"><i></i></div>';$('#qs').prepend(r);
+ const tx=r.firstChild,bar=r.querySelector('i');say('pull '+a[1]);
+ const fname=a[1].replace(/[^\w.\-]/g,'_')+'.txt';let res='saved';
+ const saving=(async()=>{try{if(!(window.claude&&claude.use))throw 0;dl=dl||await claude.use('downloads');if(!dl)throw 0;await dl.save({filename:fname,data:content(a)})}catch(e){res=e===0?'this viewer cannot receive files':'declined'}})();
+ let p=0;await new Promise(ok=>{const iv=setInterval(()=>{p=Math.min(100,p+R(8,20));bar.style.width=p+'%';tx.textContent=`${a[1]} // via ${M[mir]} // ${p}% // ${R(1,9)}.${R(0,99)} ∆/s // ${hex(2)}`;if(p>=100){clearInterval(iv);ok()}},180)});
+ await saving;tx.textContent=`${a[1]} // ${res=='saved'?'COMPLETE // saved as '+fname:res.toUpperCase()}`;bar.style.width='100%'}
+function peek(id){const a=EVERY().find(x=>x[0].toLowerCase()==String(id).toLowerCase());if(!a||!isVis(a))return say('nothing to peek.');say(a[1]+':\n'+hex(8)+'\n'+hex(11)+'\n'+hex(8))}
+const cmds={ls(){const v=EVERY().filter(isVis);say(v.length?v.map(x=>x[0]+' '+x[1]).join('\n'):'??? ??? ???')},who(){say('you.\nnot the one who arrived.')},help(){say('no.')},clear(){out.textContent=''},sudo(){say('no authority. only access.')},exit(){say('there is no outside.')},pull(a){pull(a)},peek(a){peek(a)},key(a){key(a)}};
+$('#cmd').addEventListener('keydown',e=>{if(e.key!='Enter')return;const v=e.target.value.trim();e.target.value='';if(!v)return;say('> '+v);
+ const [c,...r]=v.split(/\s+/);if(K[c.toUpperCase()])return key(c);const f=cmds[c.toLowerCase()];f?f(r.join(' ')):say(['unrecognized.','?','that word does not exist here.'][R(0,2)])});
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#nav').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==b.dataset.p));b.dataset.p=='c'?scopeOn():scopeOff()};
+
+// oscilloscope: the carrier speaks one key at a time, briefly
+const cv=$('#scope'),cx=cv.getContext('2d'),keys=Object.keys(K);let raf=0,t0=0,ki=0,lastB=-1;
+function scopeOff(){cancelAnimationFrame(raf);raf=0}
+function scopeOn(){if(raf)return;t0=performance.now();raf=requestAnimationFrame(draw)}
+function draw(now){raf=requestAnimationFrame(draw);const t=(now-t0)/1000,cyc=t%9,burst=cyc>5.2&&cyc<7.9,W=cv.width,H=cv.height;
+ cx.fillStyle='#0a0905';cx.fillRect(0,0,W,H);cx.strokeStyle='#2a2412';cx.lineWidth=1;
+ for(let x=0;x<=W;x+=64){cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,H);cx.stroke()}for(let y=0;y<=H;y+=30){cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);cx.stroke()}
+ const bi=Math.floor(t/9);ki=bi%keys.length;
+ if(burst){cx.font='bold 70px "Courier New",monospace';cx.textAlign='center';cx.fillStyle='rgba(207,198,168,.55)';cx.fillText(keys[ki%keys.length],W/2,H/2+24)}
+ if(bi!=lastB&&burst){lastB=bi;$('#sl').textContent+=`${new Date().toTimeString().slice(0,8)}  burst  ${hex(3)}\n`;$('#sl').scrollTop=1e9}
+ cx.strokeStyle='#b59a2e';cx.lineWidth=1.5;cx.beginPath();
+ for(let x=0;x<W;x+=2){const amp=burst?38:9,y=H/2+Math.sin(x*.03+t*3)*amp*.6+Math.sin(x*.11-t*7)*amp*.4+(Math.random()-.5)*(burst?30:8);x?cx.lineTo(x,y):cx.moveTo(x,y)}
+ cx.stroke();
+ if(burst&&Math.random()<.3){cx.fillStyle='rgba(10,9,5,.8)';cx.fillRect(0,R(0,H),W,R(2,6))}}
+let pcn=7331904;setInterval(()=>{pcn+=R(0,3);$('#pc').textContent=pcn;$('#vis').textContent=String(pcn).padStart(10,'0')},1100);
+render();
+
+const GH='https://raw.githubusercontent.com/flonari/gamefree/main/Upkeep7.exe';
+function openDlg(name){document.getElementById('dlgF').textContent=name+'  (from: raw.githubusercontent.com)';document.getElementById('dlg').style.display='flex'}
+function closeDlg(){document.getElementById('dlg').style.display='none'}
+document.getElementById('dlgX').onclick=closeDlg;
+document.getElementById('dlgNo').onclick=()=>{closeDlg();say('download cancelled.')};
+document.getElementById('dlgYes').onclick=()=>{closeDlg();say('fetching Upkeep7.exe from github...');
+ const a=document.createElement('a');a.href=GH;a.download='Upkeep7.exe';document.body.appendChild(a);a.click();a.remove();};
+</script>
+</body>
+</html>
