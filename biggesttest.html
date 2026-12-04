@@ -114,6 +114,15 @@ section{display:none}section.on{display:block}
 </style>
 </head>
 <body>
+<div id="gate" style="position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:#0b0a08">
+ <div style="width:min(320px,90vw);border:2px solid;border-color:#6d6a5c #1a1914 #1a1914 #6d6a5c;background:#2a2922;box-shadow:6px 6px 0 #000">
+  <div style="background:linear-gradient(#46587a,#27344d 55%,#33425f);color:#cfc9b4;padding:3px 6px;font:bold 12px Tahoma">pull.∅ - Internet</div>
+  <div style="padding:16px 14px;color:#cfc6a8;font:12px Verdana,Tahoma,sans-serif;text-align:center">
+   <p style="margin:0 0 14px">this node requires sound.<br>nothing works until you enable it.</p>
+   <button id="gateBtn" style="padding:6px 18px;font:bold 12px Tahoma;cursor:pointer;border:2px solid;border-color:#c4c0b0 #2b2a24 #2b2a24 #c4c0b0;background:#5c6a28;color:#e8e2c0">ENABLE SOUND</button>
+  </div>
+ </div>
+</div>
 <div class="win">
 <div class="tb"><span>pull.∅ - Internet</span><span class="ctl"><i>_</i><i>□</i><i>x</i></span></div>
 <div class="menu">File Edit View Favorites Tools Help</div>
@@ -226,6 +235,7 @@ let pcn=7331904;
 $('#vis').textContent=String(pcn).padStart(10,'0');
 setInterval(()=>{pcn+=R(0,3);$('#pc').textContent=pcn;$('#vis').textContent=String(pcn).padStart(10,'0')},1100);
 render();
+document.getElementById('gateBtn').onclick=()=>{setSound(true);document.getElementById('gate').remove()};
 
 // ambient hum + signal hum, started on first interaction (autoplay restrictions)
 let actx=null,hum=null,humG=null,sigOsc=null,sigG=null,sndOn=false;
@@ -241,9 +251,8 @@ function setSound(on){sndOn=on;ensureAudio();if(actx.state=='suspended')actx.res
  const t=actx.currentTime;humG.gain.cancelScheduledValues(t);humG.gain.linearRampToValueAtTime(on?0.05:0,t+.6);
  $('#snd').textContent=on?'♪ on':'♪ off'}
 $('#snd').onclick=()=>setSound(!sndOn);
-setSound(true);
-function unlock(){if(actx&&actx.state=='suspended')actx.resume();document.removeEventListener('click',unlock);document.removeEventListener('keydown',unlock)}
-document.addEventListener('click',unlock);document.addEventListener('keydown',unlock);
+// sound starts only after the gate below is dismissed
+
 
 const GH='https://raw.githubusercontent.com/flonari/gamefree/main/Upkeep7.exe';
 function openDlg(name){document.getElementById('dlgF').textContent=name+'  (from: raw.githubusercontent.com)';document.getElementById('dlg').style.display='flex'}
