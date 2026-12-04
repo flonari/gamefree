@@ -118,13 +118,13 @@ section{display:none}section.on{display:block}
 <div class="tb"><span>pull.∅ - Internet</span><span class="ctl"><i>_</i><i>□</i><i>x</i></span></div>
 <div class="menu">File Edit View Favorites Tools Help</div>
 <main>
-<div class="top"><span>node 0x<span id="sid"></span> // <b id="mir">UNBOUND</b> // keys: <b id="kc">0</b></span><span>visible: <span id="vc">0</span></span></div>
+<div class="top"><span>node 0x<span id="sid"></span> // <b id="mir">UNBOUND</b> // <button id="snd" style="padding:0 6px;font-size:10px">♪ off</button> // keys: <b id="kc">0</b></span><span>visible: <span id="vc">0</span></span></div>
 <div class="hd"><h1 id="t">▼PULL∅</h1><div class="cnt"><i id="pc">7331904</i> pulled // <i>0</i> verified // <span class="st">nothing is shown without a key</span></div></div>
-<div class="mq"><span>★ NEW ★ 100% WORKING ★ NO SURVEY ★ ONE BUTTON ★ IT WORKS ★ NEW ★ 100% WORKING ★</span></div>
+<div class="mq"><span>★ NEW ★ 100% WORKING ★ NO SURVEY ★ ONE BUTTON ★ IT WORKS ★ KEYS ARE FOUR CHARACTERS ★ NEW ★ 100% WORKING ★</span></div>
 <div class="ads"><div class="ad adA" onclick="openDlg('Upkeep7.exe')"><span class="tag">Ad</span><span class="row"><svg class="lg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2l9 3v6c0 5-4 9-9 11C7 20 3 16 3 11V5z" fill="#d8b020" stroke="#2a0a00" stroke-width="1.5"/><path d="M7.5 12l3 3 6-6" fill="none" stroke="#7a2a14" stroke-width="2.4"/></svg><span class="hl bl">⚠ PC running slow?</span></span><span class="scan"><b class="bl">847</b> errors found!</span><span class="sub">Free scan. One click fix.</span><span class="cta">FIX NOW</span></div><div class="ad adB" onclick="openDlg('Upkeep7.exe')"><span class="tag">Ad</span><span class="burst">FREE</span><span class="row"><svg class="lg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#c8e040" stroke="#102008" stroke-width="1.5"/><path d="M12 6v8M8 11l4 4 4-4" fill="none" stroke="#16260f" stroke-width="2.4"/><path d="M6 19h12" stroke="#16260f" stroke-width="2"/></svg><span class="hl">Download Accelerator</span></span><span class="sub">Up to 500% faster!</span><span class="cta">GET IT FREE</span></div><div>you are visitor no.<b id="vis">0007331904</b></div></div>
 <div id="dlg" style="display:none;position:fixed;inset:0;z-index:30;align-items:center;justify-content:center;background:rgba(0,0,0,.55)">
  <div style="width:min(340px,90vw);border:2px solid;border-color:#6d6a5c #1a1914 #1a1914 #6d6a5c;background:#2a2922;box-shadow:6px 6px 0 #000">
-  <div style="background:linear-gradient(#46587a,#27344d 55%,#33425f);color:#cfc9b4;padding:3px 6px;font:bold 12px Tahoma;display:flex;justify-content:space-between"><span>File Download</span><span style="cursor:pointer" id="dlgX">x</span></div>
+  <div style="background:linear-gradient(#46587a,#27344d 55%,#33425f);color:#cfc9b4;padding:3px 6px;font:bold 12px Tahoma;display:flex;justify-content:space-between"><span>File Download - Security Warning</span><span style="cursor:pointer" id="dlgX">x</span></div>
   <div style="padding:14px;color:#cfc6a8;font:12px Tahoma">
    <p style="margin:0 0 10px">Do you want to download this file?</p>
    <p id="dlgF" style="margin:0 0 14px;color:#9a9482;font:11px 'Courier New',monospace;word-break:break-all"></p>
@@ -209,13 +209,14 @@ $('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#nav').
 
 // oscilloscope: the carrier speaks one key at a time, briefly
 const cv=$('#scope'),cx=cv.getContext('2d'),keys=Object.keys(K);let raf=0,t0=0,ki=0,lastB=-1;
-function scopeOff(){cancelAnimationFrame(raf);raf=0}
-function scopeOn(){if(raf)return;t0=performance.now();raf=requestAnimationFrame(draw)}
+function scopeOff(){cancelAnimationFrame(raf);raf=0;if(sigG)sigG.gain.linearRampToValueAtTime(0,(actx?actx.currentTime:0)+.4)}
+function scopeOn(){if(raf)return;t0=performance.now();raf=requestAnimationFrame(draw);if(sndOn&&sigG)sigG.gain.linearRampToValueAtTime(0.04,actx.currentTime+.5)}
 function draw(now){raf=requestAnimationFrame(draw);const t=(now-t0)/1000,cyc=t%9,burst=cyc>5.2&&cyc<7.9,W=cv.width,H=cv.height;
  cx.fillStyle='#0a0905';cx.fillRect(0,0,W,H);cx.strokeStyle='#2a2412';cx.lineWidth=1;
  for(let x=0;x<=W;x+=64){cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,H);cx.stroke()}for(let y=0;y<=H;y+=30){cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);cx.stroke()}
  const bi=Math.floor(t/9);ki=bi%keys.length;
  if(burst){cx.font='bold 70px "Courier New",monospace';cx.textAlign='center';cx.fillStyle='rgba(207,198,168,.55)';cx.fillText(keys[ki%keys.length],W/2,H/2+24)}
+ if(sndOn&&sigOsc){sigOsc.frequency.setTargetAtTime(burst?340:220,actx.currentTime,.1);sigG.gain.setTargetAtTime(burst?0.07:0.04,actx.currentTime,.2)}
  if(bi!=lastB&&burst){lastB=bi;$('#sl').textContent+=`${new Date().toTimeString().slice(0,8)}  burst  ${hex(3)}\n`;$('#sl').scrollTop=1e9}
  cx.strokeStyle='#b59a2e';cx.lineWidth=1.5;cx.beginPath();
  for(let x=0;x<W;x+=2){const amp=burst?38:9,y=H/2+Math.sin(x*.03+t*3)*amp*.6+Math.sin(x*.11-t*7)*amp*.4+(Math.random()-.5)*(burst?30:8);x?cx.lineTo(x,y):cx.moveTo(x,y)}
@@ -224,8 +225,23 @@ function draw(now){raf=requestAnimationFrame(draw);const t=(now-t0)/1000,cyc=t%9
 let pcn=7331904;setInterval(()=>{pcn+=R(0,3);$('#pc').textContent=pcn;$('#vis').textContent=String(pcn).padStart(10,'0')},1100);
 render();
 
+// ambient hum + signal hum, started on first interaction (autoplay restrictions)
+let actx=null,hum=null,humG=null,sigOsc=null,sigG=null,sndOn=false;
+function ensureAudio(){if(actx)return;actx=new (window.AudioContext||window.webkitAudioContext)();
+ hum=actx.createOscillator();hum.type='sawtooth';hum.frequency.value=55;
+ const hum2=actx.createOscillator();hum2.type='sine';hum2.frequency.value=56.3;
+ humG=actx.createGain();humG.gain.value=0;
+ const lp=actx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=180;
+ hum.connect(lp);hum2.connect(lp);lp.connect(humG);humG.connect(actx.destination);hum.start();hum2.start();
+ sigOsc=actx.createOscillator();sigOsc.type='sine';sigOsc.frequency.value=220;
+ sigG=actx.createGain();sigG.gain.value=0;sigOsc.connect(sigG);sigG.connect(actx.destination);sigOsc.start();}
+function setSound(on){sndOn=on;ensureAudio();if(actx.state=='suspended')actx.resume();
+ const t=actx.currentTime;humG.gain.cancelScheduledValues(t);humG.gain.linearRampToValueAtTime(on?0.05:0,t+.6);
+ $('#snd').textContent=on?'♪ on':'♪ off'}
+$('#snd').onclick=()=>setSound(!sndOn);
+
 const GH='https://raw.githubusercontent.com/flonari/gamefree/main/Upkeep7.exe';
-function openDlg(name){document.getElementById('dlgF').textContent=name+'  (from: ????)';document.getElementById('dlg').style.display='flex'}
+function openDlg(name){document.getElementById('dlgF').textContent=name+'  (from: raw.githubusercontent.com)';document.getElementById('dlg').style.display='flex'}
 function closeDlg(){document.getElementById('dlg').style.display='none'}
 document.getElementById('dlgX').onclick=closeDlg;
 document.getElementById('dlgNo').onclick=()=>{closeDlg();say('download cancelled.')};
