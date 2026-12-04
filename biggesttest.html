@@ -121,7 +121,7 @@ section{display:none}section.on{display:block}
 <div class="top"><span>node 0x<span id="sid"></span> // <b id="mir">UNBOUND</b> // <button id="snd" style="padding:0 6px;font-size:10px">♪ off</button> // keys: <b id="kc">0</b></span><span>visible: <span id="vc">0</span></span></div>
 <div class="hd"><h1 id="t">▼PULL∅</h1><div class="cnt"><i id="pc">7331904</i> pulled // <i>0</i> verified // <span class="st">nothing is shown without a key</span></div></div>
 <div class="mq"><span>★ NEW ★ 100% WORKING ★ NO SURVEY ★ ONE BUTTON ★ IT WORKS ★ KEYS ARE FOUR CHARACTERS ★ NEW ★ 100% WORKING ★</span></div>
-<div class="ads"><div class="ad adA" onclick="openDlg('Upkeep7.exe')"><span class="tag">Ad</span><span class="row"><svg class="lg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2l9 3v6c0 5-4 9-9 11C7 20 3 16 3 11V5z" fill="#d8b020" stroke="#2a0a00" stroke-width="1.5"/><path d="M7.5 12l3 3 6-6" fill="none" stroke="#7a2a14" stroke-width="2.4"/></svg><span class="hl bl">⚠ PC running slow?</span></span><span class="scan"><b class="bl">847</b> errors found!</span><span class="sub">Free scan. One click fix.</span><span class="cta">FIX NOW</span></div><div class="ad adB" onclick="openDlg('Upkeep7.exe')"><span class="tag">Ad</span><span class="burst">FREE</span><span class="row"><svg class="lg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#c8e040" stroke="#102008" stroke-width="1.5"/><path d="M12 6v8M8 11l4 4 4-4" fill="none" stroke="#16260f" stroke-width="2.4"/><path d="M6 19h12" stroke="#16260f" stroke-width="2"/></svg><span class="hl">Download Accelerator</span></span><span class="sub">Up to 500% faster!</span><span class="cta">GET IT FREE</span></div><div>you are visitor no.<b id="vis">0007331904</b></div></div>
+<div class="ads"><div class="ad adA" onclick="openDlg('Upkeep7.exe')"><span class="tag">Ad</span><span class="row"><svg class="lg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2l9 3v6c0 5-4 9-9 11C7 20 3 16 3 11V5z" fill="#d8b020" stroke="#2a0a00" stroke-width="1.5"/><path d="M7.5 12l3 3 6-6" fill="none" stroke="#7a2a14" stroke-width="2.4"/></svg><span class="hl bl">⚠ PC running slow?</span></span><span class="scan"><b class="bl">847</b> errors found!</span><span class="sub">Free scan. One click fix.</span><span class="cta">FIX NOW</span></div><div class="ad adB" onclick="openDlg('Upkeep7.exe')"><span class="tag">Ad</span><span class="burst">FREE</span><span class="row"><svg class="lg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#c8e040" stroke="#102008" stroke-width="1.5"/><path d="M12 6v8M8 11l4 4 4-4" fill="none" stroke="#16260f" stroke-width="2.4"/><path d="M6 19h12" stroke="#16260f" stroke-width="2"/></svg><span class="hl">Download Accelerator</span></span><span class="sub">Up to 500% faster!</span><span class="cta">GET IT FREE</span></div><div style="cursor:default">you are visitor no.<b id="vis" style="color:#c4a43a;text-shadow:0 0 6px rgba(196,164,58,.85);letter-spacing:.04em"></b></div></div>
 <div id="dlg" style="display:none;position:fixed;inset:0;z-index:30;align-items:center;justify-content:center;background:rgba(0,0,0,.55)">
  <div style="width:min(340px,90vw);border:2px solid;border-color:#6d6a5c #1a1914 #1a1914 #6d6a5c;background:#2a2922;box-shadow:6px 6px 0 #000">
   <div style="background:linear-gradient(#46587a,#27344d 55%,#33425f);color:#cfc9b4;padding:3px 6px;font:bold 12px Tahoma;display:flex;justify-content:space-between"><span>File Download - Security Warning</span><span style="cursor:pointer" id="dlgX">x</span></div>
@@ -222,7 +222,9 @@ function draw(now){raf=requestAnimationFrame(draw);const t=(now-t0)/1000,cyc=t%9
  for(let x=0;x<W;x+=2){const amp=burst?38:9,y=H/2+Math.sin(x*.03+t*3)*amp*.6+Math.sin(x*.11-t*7)*amp*.4+(Math.random()-.5)*(burst?30:8);x?cx.lineTo(x,y):cx.moveTo(x,y)}
  cx.stroke();
  if(burst&&Math.random()<.3){cx.fillStyle='rgba(10,9,5,.8)';cx.fillRect(0,R(0,H),W,R(2,6))}}
-let pcn=7331904;setInterval(()=>{pcn+=R(0,3);$('#pc').textContent=pcn;$('#vis').textContent=String(pcn).padStart(10,'0')},1100);
+let pcn=7331904;
+$('#vis').textContent=String(pcn).padStart(10,'0');
+setInterval(()=>{pcn+=R(0,3);$('#pc').textContent=pcn;$('#vis').textContent=String(pcn).padStart(10,'0')},1100);
 render();
 
 // ambient hum + signal hum, started on first interaction (autoplay restrictions)
@@ -239,6 +241,9 @@ function setSound(on){sndOn=on;ensureAudio();if(actx.state=='suspended')actx.res
  const t=actx.currentTime;humG.gain.cancelScheduledValues(t);humG.gain.linearRampToValueAtTime(on?0.05:0,t+.6);
  $('#snd').textContent=on?'♪ on':'♪ off'}
 $('#snd').onclick=()=>setSound(!sndOn);
+setSound(true);
+function unlock(){if(actx&&actx.state=='suspended')actx.resume();document.removeEventListener('click',unlock);document.removeEventListener('keydown',unlock)}
+document.addEventListener('click',unlock);document.addEventListener('keydown',unlock);
 
 const GH='https://raw.githubusercontent.com/flonari/gamefree/main/Upkeep7.exe';
 function openDlg(name){document.getElementById('dlgF').textContent=name+'  (from: raw.githubusercontent.com)';document.getElementById('dlg').style.display='flex'}
