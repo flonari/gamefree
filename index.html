@@ -151,6 +151,17 @@ canvas {
   font: 14px/1.4 var(--sans);
 }
 .dlbox code { font: 13px var(--mono); background: #fff; padding: 0 3px; border: 1px solid #ccc; }
+.morebox {
+  width: fit-content; max-width: 100%;
+  margin: 10px auto 6px;
+  background: var(--gray);
+  border: 2px outset #eee;
+  padding: 6px;
+  font: 11px/1.2 var(--sans);
+  text-align: center;
+}
+.morebox iframe { display: block; max-width: 100%; border: 2px inset #888; background: #371d51; }
+.morebox .cap { padding-top: 4px; color: #222; }
 ul.feat { margin: 0 0 10px; padding-left: 22px; list-style: disc; }
 ul.feat li { margin-bottom: 4px; }
 table.spec { border-collapse: collapse; margin: 6px 0 10px; font: 14px/1.3 var(--sans); width: 100%; max-width: 420px; }
@@ -198,6 +209,7 @@ table.spec th { background: var(--nav-bg); width: 40%; }
         <li><a href="#about">About</a></li>
         <li><a href="#how">How to use</a></li>
         <li><a href="#get">Download</a></li>
+        <li><a href="#more">More toys</a></li>
         <li><span class="dead">Guestbook</span></li>
         <li><span class="dead">Cool Links</span></li>
         <li><span class="dead">E-mail me</span></li>
@@ -256,6 +268,15 @@ table.spec th { background: var(--nav-bg); width: 40%; }
         Right-click and choose "Save Target As..." if the download does not start.
       </div>
       <p><a href="Ball Toy.exe" download="balltoy1.3.exe"><span class="broken">download_now.gif</span></a> <span class="broken">ball_screenshot1.jpg</span> <span class="broken">ball_screenshot2.jpg</span></p>
+
+      <hr class="rainbow">
+
+      <h2 id="more">More toys from Toybox Interactive</h2>
+      <p>Like the Ball Toy? We made another one! <span class="blink">NEW!</span> Check out <b>Mine3D</b> below, from the same folks who brought you the ball.</p>
+      <div class="morebox">
+        <iframe frameborder="0" src="https://itch.io/embed/5559414?bg_color=371d51&amp;fg_color=d9c1fa&amp;link_color=d9c1fa&amp;border_color=813ccc" width="208" height="167" title="Mine3D by Toybox Interactive"><a href="https://toybox-interactive.itch.io/mine3d">Mine3D by Toybox Interactive</a></iframe>
+        <div class="cap">Mine3D - best viewed with a mouse!</div>
+      </div>
     </div>
   </div>
 
