@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Submit</title>
+<meta name="claude:search" content="A very basic gray web page in plain HTML with a text box and a submit button. After submitting it shows an image with small text, then after three seconds says thank you and to come back tomorrow.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body bgcolor="gray" style="margin:0; height:100vh; display:flex; align-items:center; justify-content:center;">
+  <h1 style="color:white;position:absolute; top:20px; left:0; width:100%; text-align:center; margin:0;">write to jon</h1>
+  <form id="form">
+    <textarea style="width:40vw; height:320px; display:block; margin-bottom:10px; background:white; color:black;"></textarea>
+    <input type="submit" style="background:white; color:black;">
+  </form>
+  <div id="going" style="display:none; text-align:center;">
+    <p style="color:white;">Your message is going to Jon...</p>
+  </div>
+  <div id="after" style="display:none; text-align:center;">
+    <img src="a.png" alt="a.png" style="max-width:80vw;">
+    <p style="font-size:0.8rem;">Your message is on its way to Jon.</p>
+  </div>
+  <div id="thanks" style="display:none; text-align:center;">
+    <p style="color:white;">Thank you for submitting. Come back tomorrow to submit another one.</p>
+  </div>
+  <script>
+    document.getElementById("form").onsubmit = function (e) {
+      e.preventDefault();
+      document.getElementById("form").style.display = "none";
+      document.getElementById("going").style.display = "block";
+      setTimeout(function () {
+        document.getElementById("going").style.display = "none";
+        document.getElementById("after").style.display = "block";
+        setTimeout(function () {
+          document.getElementById("after").style.display = "none";
+          document.getElementById("thanks").style.display = "block";
+        }, 3000);
+      }, 20000 + Math.random() * 4000);
+    };
+  </script>
+</body>
+</html>
