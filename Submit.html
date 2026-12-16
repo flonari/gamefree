@@ -24,6 +24,21 @@
   <div id="thanks" style="display:none; text-align:center;">
     <h2 style="color:white;">Thank you for contacting Jon. Come back tommorow at 12:58am.</h2>
   </div>
+  <dialog id="faq" style="width:min(360px, 85vw); background:white; color:black;">
+  <div style="display:flex; gap:12px;">
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <img src="openthedoor.png" alt="door" width="60" height="60">
+      <img src="broken.png" alt="???" width="60" height="60">
+    </div>
+    <div style="flex:1; text-align:center;">
+      <h2>FAQ</h2>
+      <p><b>What is this?</b><br>A place to write to Jon.</p>
+      <p><b>Who reads it?</b><br>Jon.</p>
+      <p><b>When is Jon busy?</b><br>9:00am to 10:24am the next day, due to a delivery.</p>
+      <button onclick="document.getElementById('faq').close()">Close</button>
+    </div>
+  </div>
+</dialog>
   <script>
     document.getElementById("form").onsubmit = function (e) {
       e.preventDefault();
