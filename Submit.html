@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Submit</title>
-<meta name="claude:search" content="A very basic gray web page in plain HTML with a text box and a submit button. After submitting it shows an image with small text, then after three seconds says thank you and to come back tomorrow.">
+<meta name="claude:search" content="A very basic gray web page in plain HTML with a text box, a submit button and a scrolling FAQ box. After submitting it shows an image with small text, then says thank you and to come back tomorrow.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body bgcolor="gray" style="margin:0; height:100vh; display:flex; align-items:center; justify-content:center;">
@@ -13,35 +13,81 @@
     <textarea style="width:30vw; height:320px; display:block; margin-bottom:10px; background:white; color:black;"></textarea>
     <input type="submit" style="background:white; color:black;">
   </form>
+  <div id="faq" style="display:none; box-sizing:border-box; width:max(30vw, 280px); height:320px; overflow-y:auto; padding:12px; background:#333; color:white; font-size:0.8rem; line-height:1.4;">
+    <div style="display:flex; gap:12px;">
+      <div style="display:flex; flex-direction:column; align-items:center; width:60px;">
+        <img id="imgDoor" src="data:image/gif;base64,R0lGODlhPAA8AIIAAP///+bIPICAgIxaKDwjCgAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQAFAAAACwAAAAAPAA8AAAI/wAFCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzarwIoKPHjyBDivS4USAAAihTqlzJsiUBACUFnBxAs6bNmzhxvow5M6fPnzR3luwJtKhNoRuJGjWKVKPSpUCbZnwK1adUjFSr6oQ5lIDWolc5ev36M6zFrGSDck06Nu1Wnm3dHl3rNK5ctXDv3jRbEW1avhT9kgU8UfBXwhINa0UcUXFVxhAdQ4X8UPJSyg4tM6U71S7ZAAHwdtULWjRb0qEHYG6oGSxnrJ7lrmbYOuprsXrn5s1tui7v3p1/q759Nrbb2QtrlyXe1/hf5oGdD4ZeWPph6omtL8beWPtj7pG9TzQGX1n8ZfKZzW/ezRu5QuVW0bNW75p9bvcJ4efEj/Cky/8A8nfQSAQW+FFMCCao4IIMGhQQACH5BAEUAAYALCEABwALADEAgv///+bIPICAgIxaKDwjChQUFAAAAAAAAAhwAA0IFFigoMGBBggYPDhQ4cICCB0ujPgQYsOKFB9mnHhRY0eOAiUyDInx48iEJUl6VAkS5UqXLUUW3HhSpkWWNSsGCICz4M6eBX7CzPnSJs2ZJpECPXpzqFKnTY0mjZoSKtOrU7Euzcp1q1erCCsGBAAh+QQBFAAGACwZAAcADQAxAIL////myDyAgICMWig8IwoUFBQAAAAAAAAIfQANCBRYoKDBggMNEDh4MOFChggHPoToEGJEgRMZVrS4kaJEiwU6avzIkaRHjCBFNjQ5EmVJlycVpmS5EmZLmS9xxsx4MEAAmz1/6mToE6hBlUdpJjV6cWhNp0uhNuUZlerUmUxDKr2a06rWrEi57sQq9WvZsGa9ok1oAGRAACH5BAEUAAYALBEABwANADEAgv///+bIPICAgIxaKDwjChQUFAAAAAAAAAh9AA0IFFigoMGCAw0QOHgw4UKGCAc+hOgQYkSBExlWtLiRokSLBTpq/MiRpEeMIEU2NDkSZUmXJxWmZLkSZkuZL3HGzHgwQACbPX/qZOgTqEGVR2kmNXpxaE2nS6E25RmV6tSZTEMqvZrTqtasSLnuxCr1a9mwZr2iTWgAZEAAIfkEARQABgAsEQAHAA0AMQCC////5sg8gICAjFooPCMKFBQUAAAAAAAACIcADQgUSKCgwYIDDQxYyHAhgYQNGz4cGJHhRIEVHULMeFEhx40VO2YcIPIjRZMYUXoMCTJiSZYnYaaUudJlS4k3LebUGNNmT4kLZw4IEMBh0JpEjQ4QmpTkTqc/dUblKRTnVKhVpWalWtPqVqxdtYblOvKlz69mvY4FW/ZpWrFtr77lauDgwYAAIfkEARQABgAsGQAHAA0AMQCC////5sg8gICAjFooPCMKFBQUAAAAAAAACIcADQgUSKCgwYIDDQxYyHAhgYQNGz4cGJHhRIEVHULMeFEhx40VO2YcIPIjRZMYUXoMCTJiSZYnYaaUudJlS4k3LebUGNNmT4kLZw4IEMBh0JpEjQ4QmpTkTqc/dUblKRTnVKhVpWalWtPqVqxdtYblOvKlz69mvY4FW/ZpWrFtr77lauDgwYAAOw==" alt="door opening" width="60" height="60" style="display:none;">
+        <img id="imgBroken" src="john.png" width="220" height="300">
+      </div>
+      <div style="flex:1;">
+        <div id="tabJon">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:4px; background:gray;"><button type="button" onclick="flip()" style="background:white; color:black;">&#9664;</button><h3 style="margin:0;">Jon Parlon</h3><button type="button" onclick="flip()" style="background:white; color:black;">&#9654;</button></div>
+        <h4 style="margin:12px 0 0; padding-bottom:3px; border-bottom:1px solid gray;">About</h4>
+        <dl style="margin:0;">
+          <dt style="font-weight:bold; margin-top:6px;">Who is Jon?</dt>
+          <dd style="margin:0; color:#ccc;">The one you are writing to.</dd>
+        </dl>
+        <h4 style="margin:12px 0 0; padding-bottom:3px; border-bottom:1px solid gray;">Times</h4>
+        <dl style="margin:0;">
+          <dt style="font-weight:bold; margin-top:6px;">When is Jon busy?</dt>
+          <dd style="margin:0; color:#ccc;">9:00am to 10:24am the next day, due to a delivery.</dd>
+          <dt style="font-weight:bold; margin-top:6px;">When should I come back?</dt>
+          <dd style="margin:0; color:#ccc;">Tomorrow at 12:58am.</dd>
+        </dl>
+        </div>
+        <div id="tabYou" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:4px; background:gray;"><button type="button" onclick="flip()" style="background:white; color:black;">&#9664;</button><h3 style="margin:0;">YOU</h3><button type="button" onclick="flip()" style="background:white; color:black;">&#9654;</button></div>
+        <h4 style="margin:12px 0 0; padding-bottom:3px; border-bottom:1px solid gray;">Sending</h4>
+        <dl style="margin:0;">
+          <dt style="font-weight:bold; margin-top:6px;">What do I do?</dt>
+          <dd style="margin:0; color:#ccc;">Type in the box and press Submit.</dd>
+          <dt style="font-weight:bold; margin-top:6px;">What happens next?</dt>
+          <dd style="margin:0; color:#ccc;">You wait while your message goes to Jon.</dd>
+        </dl>
+        <h4 style="margin:12px 0 0; padding-bottom:3px; border-bottom:1px solid gray;">After</h4>
+        <dl style="margin:0;">
+          <dt style="font-weight:bold; margin-top:6px;">Can I write again?</dt>
+          <dd style="margin:0; color:#ccc;">Come back tomorrow.</dd>
+        </dl>
+        </div>
+      </div>
+    </div>
+  </div>
   <div id="going" style="display:none; text-align:center;">
     <p style="color:white;">Your message is going to Jon...</p>
   </div>
   <div id="after" style="display:none; text-align:center;">
     <img src="openthedoor.png" alt="abab.png" style="max-width:80vw;">
-    <h3 style="color:white; style="font-size:0.8rem;">they will openn the door</h3>
-        <h3 style="color:white; style="font-size:0.8rem;">and make me walk for miles</h3>
+    <h3 style="color:white; font-size:0.8rem;">they will openn the door</h3>
+    <h3 style="color:white; font-size:0.8rem;">and make me walk for miles</h3>
   </div>
   <div id="thanks" style="display:none; text-align:center;">
     <h2 style="color:white;">Thank you for contacting Jon. Come back tommorow at 12:58am.</h2>
   </div>
-  <dialog id="faq" style="width:min(360px, 85vw); background:white; color:black;">
-  <div style="display:flex; gap:12px;">
-    <div style="display:flex; flex-direction:column; gap:10px;">
-      <img src="openthedoor.png" alt="door" width="60" height="60">
-      <img src="broken.png" alt="???" width="60" height="60">
-    </div>
-    <div style="flex:1; text-align:center;">
-      <h2>FAQ</h2>
-      <p><b>What is this?</b><br>A place to write to Jon.</p>
-      <p><b>Who reads it?</b><br>Jon.</p>
-      <p><b>When is Jon busy?</b><br>9:00am to 10:24am the next day, due to a delivery.</p>
-      <button onclick="document.getElementById('faq').close()">Close</button>
-    </div>
-  </div>
-</dialog>
+
+  <button id="faqButton" type="button" style="position:fixed; bottom:12px; right:12px; background:white; color:black;">FAQ</button>
+
   <script>
+    function flip() {
+      var jon = document.getElementById("tabJon");
+      var you = document.getElementById("tabYou");
+      var showYou = you.style.display === "none";
+      you.style.display = showYou ? "block" : "none";
+      jon.style.display = showYou ? "none" : "block";
+      document.getElementById("imgDoor").style.display = showYou ? "block" : "none";
+      document.getElementById("imgBroken").style.display = showYou ? "none" : "block";
+      document.getElementById("faq").scrollTop = 0;
+    }
+    document.getElementById("faqButton").onclick = function () {
+      var faq = document.getElementById("faq");
+      var open = faq.style.display === "none";
+      faq.style.display = open ? "block" : "none";
+      document.getElementById("form").style.display = open ? "none" : "block";
+      this.textContent = open ? "Back" : "FAQ";
+    };
     document.getElementById("form").onsubmit = function (e) {
       e.preventDefault();
+      document.getElementById("faqButton").style.display = "none";
       document.getElementById("form").style.display = "none";
       document.getElementById("going").style.display = "block";
       setTimeout(function () {
