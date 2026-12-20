@@ -28,6 +28,7 @@
         display: flex;
         flex-direction: column;
         gap: 10px;
+        flex: 0 1 auto;
       }
 
       .box::-webkit-scrollbar { width: 8px; }
@@ -40,7 +41,7 @@
         flex-shrink: 0;
       }
 
-      /* one-liners: centered and a bit dimmer */
+      /* one-liners: centered */
       .segment.short {
         text-align: center;
         font-style: italic;
@@ -81,10 +82,12 @@
         z-index: 1;
       }
 
+      /* both images: identical fixed size, never squashed */
       img {
-        max-height: 80vh;
-        max-width: 20vw;
-        flex-shrink: 0;
+        width: clamp(100px, 18vw, 240px);
+        height: clamp(100px, 18vw, 240px);
+        object-fit: contain;
+        flex: 0 0 auto;
       }
     </style>
   </head>
@@ -106,25 +109,20 @@
         <p>Synopsis:</p>
       </div>
 
-      <div class="segment"
+      <div class="segment">
       </div>
 
       <div class="segment">
       </div>
 
       <div class="segment short">
- 
       </div>
 
       <div class="segment short">
-       
       </div>
 
       <div class="segment">
-       
       </div>
-
-    
 
     </div>
 
