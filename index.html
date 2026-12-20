@@ -13,6 +13,8 @@
         overflow: hidden;
         position: relative;
         font-family: monospace;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
       }
 
       /* the scrollable text box */
@@ -64,6 +66,7 @@
 
       p + p { margin-top: 4px; }
 
+      /* stars: no blur, no glow */
       .star {
         position: absolute;
         color: var(--c);
@@ -72,8 +75,6 @@
         user-select: none;
         z-index: 0;
         opacity: 0.55;
-        filter: blur(var(--b));
-        text-shadow: 0 0 18px var(--c);
         transform: rotate(var(--r)) skew(var(--s));
       }
 
@@ -82,50 +83,21 @@
         z-index: 1;
       }
 
-      /* both images: identical fixed size, never squashed */
+      /* both images: identical whole-pixel size, sharp scaling */
       img {
-        width: clamp(100px, 18vw, 240px);
-        height: clamp(100px, 18vw, 240px);
+        width: 200px;
+        height: 200px;
         object-fit: contain;
         flex: 0 0 auto;
+        image-rendering: pixelated;
       }
     </style>
   </head>
   <body>
-    <span class="star" style="top:8%;  left:10%; font-size:48px;  --r:20deg;  --s:15deg;  --b:2px; --c:#c8d96a">*</span>
-    <span class="star" style="top:15%; left:70%; font-size:90px;  --r:-35deg; --s:-25deg; --b:4px; --c:#d9a63a">*</span>
-    <span class="star" style="top:75%; left:15%; font-size:70px;  --r:60deg;  --s:30deg;  --b:3px; --c:#8aa83e">*</span>
-    <span class="star" style="top:82%; left:80%; font-size:40px;  --r:-10deg; --s:10deg;  --b:2px; --c:#bfe0a0">*</span>
-    <span class="star" style="top:40%; left:4%;  font-size:110px; --r:45deg;  --s:-40deg; --b:5px; --c:#a8b84a">*</span>
-    <span class="star" style="top:50%; left:92%; font-size:60px;  --r:-70deg; --s:20deg;  --b:3px; --c:#c0604a">*</span>
-    <span class="star" style="top:5%;  left:45%; font-size:36px;  --r:10deg;  --s:-15deg; --b:2px; --c:#e6c86e">*</span>
-    <span class="star" style="top:90%; left:50%; font-size:80px;  --r:-50deg; --s:35deg;  --b:4px; --c:#7a9a3a">*</span>
-
-    <img src="christmas.png" alt="christmas">
-
-    <div class="box">
-
-      <div class="segment title">
-        <p>Synopsis:</p>
-      </div>
-
-      <div class="segment">
-      </div>
-
-      <div class="segment">
-      </div>
-
-      <div class="segment short">
-      </div>
-
-      <div class="segment short">
-      </div>
-
-      <div class="segment">
-      </div>
-
-    </div>
-
-    <img src="christmas.png" alt="christmas">
-  </body>
-</html>
+    <span class="star" style="top:8%;  left:10%; font-size:48px;  --r:20deg;  --s:15deg;  --c:#c8d96a">*</span>
+    <span class="star" style="top:15%; left:70%; font-size:90px;  --r:-35deg; --s:-25deg; --c:#d9a63a">*</span>
+    <span class="star" style="top:75%; left:15%; font-size:70px;  --r:60deg;  --s:30deg;  --c:#8aa83e">*</span>
+    <span class="star" style="top:82%; left:80%; font-size:40px;  --r:-10deg; --s:10deg;  --c:#bfe0a0">*</span>
+    <span class="star" style="top:40%; left:4%;  font-size:110px; --r:45deg;  --s:-40deg; --c:#a8b84a">*</span>
+    <span class="star" style="top:50%; left:92%; font-size:60px;  --r:-70deg; --s:20deg;  --c:#c0604a">*</span>
+    <span class="star" style="top:5%;  left:45%; font-size:36px;  --r:10deg;  --s:-15deg;
