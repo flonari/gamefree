@@ -17,6 +17,20 @@
         text-rendering: optimizeLegibility;
       }
 
+      /* background image: centered, behind everything */
+      .bg {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        max-width: 100vw;
+        max-height: 100vh;
+        opacity: 0.6;
+        pointer-events: none;
+        user-select: none;
+        z-index: -1;
+      }
+
       /* the scrollable text box */
       .box {
         width: 320px;
@@ -78,13 +92,13 @@
         transform: rotate(var(--r)) skew(var(--s));
       }
 
-      img, .box {
+      img.side, .box {
         position: relative;
         z-index: 1;
       }
 
-      /* both images: identical whole-pixel size, sharp scaling */
-      img {
+      /* both side images: identical whole-pixel size, sharp scaling */
+      img.side {
         width: 200px;
         height: 200px;
         object-fit: contain;
@@ -94,6 +108,8 @@
     </style>
   </head>
   <body>
+    <img class="bg" src="br.png" alt="">
+
     <span class="star" style="top:8%;  left:10%; font-size:48px;  --r:20deg;  --s:15deg;  --c:#c8d96a">*</span>
     <span class="star" style="top:15%; left:70%; font-size:90px;  --r:-35deg; --s:-25deg; --c:#d9a63a">*</span>
     <span class="star" style="top:75%; left:15%; font-size:70px;  --r:60deg;  --s:30deg;  --c:#8aa83e">*</span>
@@ -103,7 +119,7 @@
     <span class="star" style="top:5%;  left:45%; font-size:36px;  --r:10deg;  --s:-15deg; --c:#e6c86e">*</span>
     <span class="star" style="top:90%; left:50%; font-size:80px;  --r:-50deg; --s:35deg;  --c:#7a9a3a">*</span>
 
-    <img src="christmas.png" alt="christmas">
+    <img class="side" src="christmas.png" alt="christmas">
 
     <div class="box">
 
@@ -131,6 +147,6 @@
 
     </div>
 
-    <img src="christmas.png" alt="christmas">
+    <img class="side" src="christmas.png" alt="christmas">
   </body>
 </html>
